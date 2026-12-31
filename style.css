@@ -24,7 +24,7 @@ body {
     inset: 0;
     z-index: 0;
 
-    background-image: url("assets/images/city-background.png");
+    background-image: url("city-background.png");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
