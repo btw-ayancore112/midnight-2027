@@ -1,0 +1,819 @@
+
+
+@import url('https://fonts.googleapis.com/css2?family=Italianno&family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&display=swap');
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    background: #050914;
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* BACKGROUND */
+
+.city-background {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+
+    background-image: url("assets/images/city-background.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    transform: scale(1.03);
+    animation: cityZoom 25s ease-in-out infinite alternate;
+}
+
+@keyframes cityZoom {
+    from { transform: scale(1.03); }
+    to { transform: scale(1.12); }
+}
+
+.dark-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+        to bottom,
+        rgba(3, 8, 22, 0.25),
+        rgba(3, 8, 22, 0.40)
+    );
+}
+
+/* FIREWORKS */
+
+#fireworksCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* SCREENS */
+
+.screen {
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    padding: 25px;
+
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+.screen.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* HOMEPAGE */
+
+.home-screen {
+    justify-content: space-between;
+}
+
+.top-label {
+    margin-top: 35px;
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: rgba(255,255,255,0.75);
+}
+
+.home-content {
+    margin-top: -20px;
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: #e6c58b;
+    margin-bottom: 24px;
+}
+
+.home-content h1 {
+    font-size: clamp(45px, 9vw, 100px);
+    font-weight: 300;
+    letter-spacing: 8px;
+    line-height: 1.1;
+    text-shadow: 0 0 35px rgba(255,255,255,0.15);
+}
+
+.home-content h1 span {
+    color: #e9c88e;
+    font-weight: 500;
+}
+
+.tagline {
+    margin-top: 22px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(19px, 3vw, 28px);
+    letter-spacing: 1px;
+    color: rgba(255,255,255,0.9);
+}
+
+.main-button {
+    margin-top: 48px;
+    padding: 17px 32px;
+
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(230,197,139,0.8);
+    border-radius: 2px;
+
+    color: white;
+    font-size: 11px;
+    letter-spacing: 3px;
+
+    cursor: pointer;
+    transition: 0.35s ease;
+    backdrop-filter: blur(8px);
+}
+
+.main-button span {
+    color: #e9c88e;
+    margin-left: 10px;
+}
+
+.main-button:hover {
+    background: #e9c88e;
+    color: #101522;
+    box-shadow: 0 0 30px rgba(233,200,142,0.4);
+    transform: translateY(-3px);
+}
+
+.main-button:hover span {
+    color: #101522;
+}
+
+.bottom-hint {
+    margin-bottom: 30px;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: rgba(255,255,255,0.8);
+}
+
+.hint-star {
+    color: #e9c88e;
+    margin: 0 8px;
+}
+
+/* COUNTDOWN */
+
+.countdown-screen {
+    background: rgba(3, 8, 22, 0.12);
+}
+
+.countdown-screen h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(35px, 6vw, 65px);
+    line-height: 1.1;
+}
+
+.countdown-caption {
+    margin-top: 45px;
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: #e9c88e;
+}
+
+.countdown-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(8px, 2vw, 28px);
+    margin-top: 25px;
+}
+
+.time-unit {
+    display: flex;
+    flex-direction: column;
+    min-width: clamp(55px, 10vw, 115px);
+}
+
+.time-unit span {
+    font-size: clamp(35px, 7vw, 75px);
+    font-weight: 300;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 25px rgba(255,255,255,0.25);
+}
+
+.time-unit small {
+    margin-top: 8px;
+    font-size: 8px;
+    letter-spacing: 3px;
+    color: #e9c88e;
+}
+
+.time-separator {
+    font-size: clamp(25px, 5vw, 55px);
+    color: #e9c88e;
+    margin-top: -15px;
+}
+
+.countdown-footer {
+    margin-top: 45px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    color: rgba(255,255,255,0.85);
+}
+
+.text-button {
+    margin-top: 55px;
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.65);
+    font-size: 9px;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.text-button:hover {
+    color: #e9c88e;
+}
+
+/* FINALE */
+
+
+/* LUXURY NEW YEAR FINALE */
+
+.finale-screen {
+    background: radial-gradient(
+        ellipse at center,
+        rgba(12, 15, 35, 0.18),
+        rgba(2, 5, 16, 0.48)
+    );
+}
+
+.finale-eyebrow {
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 6px;
+    animation: fadeUp 1.5s ease both;
+}
+
+.finale-title {
+    font-family: 'Italianno', cursive;
+    font-size: clamp(85px, 12vw, 135px);
+    font-weight: 400;
+    letter-spacing: 1px;
+    line-height: 1.15;
+
+    text-shadow:
+        0 0 20px rgba(233, 200, 142, 0.3),
+        0 0 55px rgba(233, 200, 142, 0.2);
+
+    animation: finaleReveal 2s ease both;
+}
+
+.finale-title span {
+    display: inline-block;
+    font-family: 'Italianno', serif;
+    font-weight: 300;
+    font-size: 0.75em;
+    letter-spacing: 6px;
+    color: #e9c88e;
+}
+
+.finale-divider {
+    margin-top: 25px;
+    color: #e9c88e;
+    letter-spacing: 12px;
+    animation: fadeUp 2s 0.5s ease both;
+}
+
+.finale-message {
+    margin-top: 30px;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(21px, 3vw, 30px);
+    line-height: 1.6;
+    animation: fadeUp 2s 0.8s ease both;
+}
+
+.finale-signature {
+    margin-top: 35px;
+    font-family: 'Montserrat', sans-serif;
+    color: #e9c88e;
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    animation: fadeUp 2s 1.4s ease both;
+}
+
+@keyframes finaleReveal {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .top-label {
+        font-size: 8px;
+        letter-spacing: 3px;
+    }
+
+    .home-content h1 {
+        letter-spacing: 3px;
+    }
+
+    .bottom-hint {
+        font-size: 7px;
+        letter-spacing: 2px;
+    }
+
+    .countdown-container {
+        gap: 5px;
+    }
+
+    .time-unit {
+        min-width: 55px;
+    }
+
+    .time-unit small {
+        letter-spacing: 1px;
+        font-size: 7px;
+    }
+}
+
+/* CINEMATIC FINALE ENHANCEMENTS */
+
+.finale-screen {
+    background: radial-gradient(
+        ellipse at center,
+        rgba(12, 15, 35, 0.18),
+        rgba(2, 5, 16, 0.48)
+    );
+}
+
+.finale-eyebrow {
+    animation: fadeUp 1.5s ease both;
+}
+
+.finale-title {
+    animation: finaleReveal 2s ease both;
+    text-shadow:
+        0 0 20px rgba(233, 200, 142, 0.25),
+        0 0 60px rgba(233, 200, 142, 0.2);
+}
+
+.finale-divider {
+    animation: dividerReveal 2s ease both;
+}
+
+.finale-message {
+    animation: fadeUp 2s 0.8s ease both;
+}
+
+.finale-signature {
+    animation: fadeUp 2s 1.4s ease both;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes dividerReveal {
+    from {
+        opacity: 0;
+        letter-spacing: 30px;
+    }
+
+    to {
+        opacity: 1;
+        letter-spacing: 12px;
+    }
+}
+
+/* =====================================
+   SYNCHRONISED FINALE REVEAL
+===================================== */
+
+/* Initially hide finale typography */
+
+.finale-screen:not(.reveal-content) .finale-eyebrow,
+.finale-screen:not(.reveal-content) .finale-title,
+.finale-screen:not(.reveal-content) .finale-divider,
+.finale-screen:not(.reveal-content) .finale-message,
+.finale-screen:not(.reveal-content) .finale-signature {
+
+    opacity: 0;
+    animation: none;
+}
+
+/* Elegant reveal */
+
+.finale-screen.reveal-content .finale-eyebrow {
+    animation: fadeUp 1.5s ease both;
+}
+
+.finale-screen.reveal-content .finale-title {
+    animation: finaleReveal 2s ease both;
+}
+
+.finale-screen.reveal-content .finale-divider {
+    animation: dividerReveal 2s ease both;
+}
+
+.finale-screen.reveal-content .finale-message {
+    animation: fadeUp 2s 0.8s ease both;
+}
+
+.finale-screen.reveal-content .finale-signature {
+    animation: fadeUp 2s 1.4s ease both;
+}
+
+/* =====================================
+   CINEMATIC GOLDEN PARTICLES
+===================================== */
+
+#goldenParticlesCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+#goldenParticlesCanvas.active {
+    opacity: 1;
+}
+
+/* Keep finale typography above particles */
+
+.finale-screen {
+    z-index: 4;
+}
+
+/* =================================
+   SECRET PERSONALIZED MESSAGE
+================================= */
+
+#secretMessageScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    overflow-y: auto;
+    background:
+        radial-gradient(ellipse at center, #17213b 0%, #080d1c 65%, #03050b 100%);
+    padding: 30px 20px;
+    color: #fff;
+}
+
+#secretMessageScreen.active {
+    display: flex;
+    animation: secretFadeIn 1.2s ease forwards;
+}
+
+@keyframes secretFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.secret-stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(2px 2px at 20% 30%, #f8d98b, transparent),
+        radial-gradient(2px 2px at 70% 20%, #fff, transparent),
+        radial-gradient(2px 2px at 85% 70%, #f8d98b, transparent),
+        radial-gradient(2px 2px at 35% 80%, #fff, transparent);
+    background-size: 250px 250px;
+    animation: starDrift 15s linear infinite;
+}
+
+@keyframes starDrift {
+    from { transform: translateY(0); }
+    to { transform: translateY(-80px); }
+}
+
+.secret-letter-container {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 480px);
+    text-align: center;
+}
+
+.secret-eyebrow {
+    color: #d9b66e;
+    letter-spacing: 5px;
+    font-size: 11px;
+    margin-bottom: 45px;
+}
+
+.secret-envelope {
+    position: relative;
+    width: 190px;
+    height: 130px;
+    margin: 0 auto 35px;
+    perspective: 800px;
+}
+
+.envelope-body {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, #c49a4b, #79501e);
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 35px;
+    box-shadow: 0 15px 45px #0008;
+}
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: linear-gradient(145deg, #e4c27a, #a77932);
+    clip-path: polygon(0 0, 100% 0, 50% 65%);
+    transform-origin: top;
+    transition: transform 0.8s ease;
+}
+
+.envelope-seal {
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: #681b22;
+    border: 2px solid #e3c47f;
+    display: grid;
+    place-items: center;
+    color: #f5d68b;
+}
+
+.secret-envelope.opened .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+.secret-open-btn {
+    border: 1px solid #cda85d;
+    background: transparent;
+    color: #f5d68b;
+    padding: 13px 28px;
+    border-radius: 30px;
+    font-size: 14px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.secret-open-btn:hover {
+    background: #cda85d;
+    color: #080d1c;
+    box-shadow: 0 0 25px #cda85d66;
+}
+
+.personal-letter {
+    display: none;
+    margin: 30px auto 0;
+    padding: 35px 28px;
+    background: linear-gradient(145deg, #fff8e9, #ead9b7);
+    color: #352719;
+    border: 1px solid #d5b36b;
+    border-radius: 5px;
+    box-shadow: 0 15px 60px #0009;
+    text-align: left;
+    animation: letterReveal 1s ease forwards;
+}
+
+.personal-letter.visible {
+    display: block;
+}
+
+@keyframes letterReveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* LUXURY LETTER TYPOGRAPHY */
+
+.personal-letter h2 {
+    text-align: center;
+    font-family: 'Italianno', cursive;
+    color: #805a26;
+    margin-bottom: 25px;
+    font-size: 48px;
+    font-weight: 400;
+}
+
+.personal-letter p {
+    font-family: 'Caveat', cursive; 
+    font-size: 23px;
+    font-weight: 500;
+    line-height: 1.8;
+    margin-bottom: 18px;
+    letter-spacing: 0.3px;
+}
+
+.personal-letter .letter-ending {
+    font-family: 'Italianno', cursive;
+    font-size: 35px;
+    font-weight: 400;
+    text-align: center;
+    color: #92651f;
+    margin-top: 28px;
+}
+
+.personal-letter .letter-signature {
+    font-family: 'Italianno', cursive;
+    text-align: right;
+    font-size: 34px;
+    font-weight: 400;
+    color: #805a26;
+    margin-top: 15px;
+}
+
+
+.secret-close {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    background: transparent;
+    color: #d9b66e;
+    border: 1px solid #d9b66e66;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+@media (max-width: 480px) {
+    .personal-letter {
+        padding: 25px 20px;
+    }
+
+    .personal-letter p {
+        font-size: 14px;
+    }
+}
+
+
+
+/* SECRET MESSAGE BUTTON */
+
+.secret-message-button {
+    margin-top: 14px;
+    border-color: rgba(232, 196, 119, 0.65);
+    background: rgba(15, 20, 43, 0.55);
+    color: #f5d68b;
+    transition: all 0.35s ease;
+}
+
+.secret-message-button:hover {
+    background: rgba(205, 168, 93, 0.18);
+    border-color: #f5d68b;
+    box-shadow: 0 0 25px rgba(245, 214, 139, 0.2);
+    transform: translateY(-3px);
+}
+
+.secret-message-button span {
+    color: #f5d68b;
+    margin-left: 8px;
+}
+
+
+/* =====================================
+   FINAL HOMEPAGE BUTTON ARRANGEMENT
+===================================== */
+
+/* Preserve the original homepage layout */
+
+.home-screen {
+    justify-content: space-between;
+}
+
+/* Restore original label spacing */
+
+.home-screen .top-label {
+    position: static;
+    transform: none;
+    margin-top: 35px;
+}
+
+.home-screen .home-content .eyebrow {
+    margin-top: 0;
+    margin-bottom: 24px;
+}
+
+/* Stack both buttons vertically */
+
+.home-content #enterButton,
+.home-content #secretStarTrigger {
+    display: block;
+    width: 330px;
+    max-width: 90vw;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* First button */
+
+.home-content #enterButton {
+    margin-top: 48px;
+}
+
+/* Second button */
+
+.home-content #secretStarTrigger {
+    margin-top: 14px;
+    margin-bottom: 0;
+}
+/* =====================================
+   NEW YEAR LETTER BUTTON
+===================================== */
+
+.finale-letter-button {
+    margin-top: 35px;
+    padding: 15px 35px;
+    width: 280px;
+    max-width: 85vw;
+
+    border: 1px solid rgba(245, 214, 139, 0.75);
+    background: rgba(15, 20, 43, 0.45);
+
+    color: #f5d68b;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+
+    opacity: 0;
+    animation: none;
+}
+
+.finale-screen.reveal-content .finale-letter-button {
+    animation: fadeUp 2s 2s ease both;
+}
+
+.finale-letter-button:hover {
+    background: rgba(205, 168, 93, 0.2);
+    box-shadow: 0 0 30px rgba(245, 214, 139, 0.3);
+    transform: translateY(-3px);
+}

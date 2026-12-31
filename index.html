@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIDNIGHT 2027</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- CITY BACKGROUND -->
+    <div class="city-background"></div>
+    <div class="dark-overlay"></div>
+
+    <!-- FIREWORKS CANVAS -->
+    <canvas id="fireworksCanvas"></canvas>
+    <canvas id="goldenParticlesCanvas"></canvas>
+
+    <!-- HOMEPAGE -->
+    <main class="screen home-screen" id="homeScreen"> 
+
+ 
+        <div class="top-label">
+            A NIGHT TO REMEMBER
+        </div>
+
+        <div class="home-content">
+            <p class="eyebrow">31 DECEMBER · 2026</p>
+
+            <h1>MIDNIGHT <span>2027</span></h1>
+
+            <p class="tagline">
+                The night is young. The sky is yours.
+            </p>
+
+            <button id="enterButton" class="main-button">
+                ENTER COUNTDOWN <span>✦</span>
+            </button>
+           
+            
+        </div>
+
+        <div class="bottom-hint">
+            <span class="hint-star">✧</span>
+            CLICK ANYWHERE TO PAINT THE SKY
+            <span class="hint-star">✧</span>
+        </div>
+
+    </main>
+
+
+    <!-- COUNTDOWN SCREEN -->
+    <main class="screen countdown-screen" id="countdownScreen">
+
+        <p class="eyebrow">THE FINAL MOMENTS OF 2026</p>
+
+        <h2>Something beautiful<br>is about to begin.</h2>
+
+        <p class="countdown-caption">COUNTING DOWN TO A NEW BEGINNING</p>
+
+        <div class="countdown-container">
+
+            <div class="time-unit">
+                <span id="days">00</span>
+                <small>DAYS</small>
+            </div>
+
+            <div class="time-separator">:</div>
+
+            <div class="time-unit">
+                <span id="hours">00</span>
+                <small>HOURS</small>
+            </div>
+
+            <div class="time-separator">:</div>
+
+            <div class="time-unit">
+                <span id="minutes">00</span>
+                <small>MINUTES</small>
+            </div>
+
+            <div class="time-separator">:</div>
+
+            <div class="time-unit">
+                <span id="seconds">00</span>
+                <small>SECONDS</small>
+            </div>
+
+        </div>
+
+        <p class="countdown-footer">
+            Every ending carries the promise of a beginning.
+        </p>
+
+        <button id="backButton" class="text-button">
+            ← BACK TO THE SKY
+        </button>
+
+    </main>
+
+
+    <!-- MIDNIGHT FINALE -->
+    <main class="screen finale-screen" id="finaleScreen">
+
+        <p class="eyebrow finale-eyebrow">THE WAIT IS OVER</p>
+
+        <h1 class="finale-title">
+            HAPPY NEW<br><span>YEAR 2027</span>
+        </h1>
+
+        <div class="finale-divider">✦ ✧ ✦</div>
+
+        <p class="finale-message">
+            Here's to new beginnings,<br>
+            unexpected happiness,<br>
+            and countless beautiful moments.
+        </p>
+
+        <p class="finale-signature">
+            Make this year yours.
+        </p>
+         <button id="secretStarTrigger" class="main-button secret-message-button">
+                 A SECRET MESSAGE <span>✧</span>
+            </button>
+
+    </main>
+    <!-- SECRET PERSONALIZED MESSAGE -->
+<section id="secretMessageScreen" class="screen">
+
+    <div class="secret-stars"></div>
+
+    <button id="closeSecretMessage" class="secret-close">
+        ✕
+    </button>
+
+    <div class="secret-letter-container">
+
+        <p class="secret-eyebrow">
+            A LITTLE SOMETHING FOR YOU
+        </p>
+
+        <div class="secret-envelope" id="secretEnvelope">
+            <div class="envelope-flap"></div>
+            <div class="envelope-body">
+                <span>✨</span>
+            </div>
+            <div class="envelope-seal">✦</div>
+        </div>
+
+        <button id="openSecretLetter" class="secret-open-btn">
+            Open your letter ✨
+        </button>
+
+        <div id="personalLetter" class="personal-letter">
+
+            <h2>A Little Note For You</h2>
+
+            <p>
+                Some people make ordinary moments
+                a little more memorable without
+                even realising it.
+            </p>
+
+            <p>
+                As this year comes to an end,
+                I hope the coming year brings you
+                happiness, beautiful memories,
+                unexpected adventures and countless
+                reasons to smile.
+            </p>
+
+            <p>
+                May 2027 be kinder, brighter
+                and more wonderful than you
+                ever imagined.
+            </p>
+
+            <p class="letter-ending">
+                Happy New Year! ✨
+            </p>
+
+            <p class="letter-signature">
+                — Ayan
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+    <script src="fireworks.js"></script>
+    <script src="script.js"></script>
+    <script src="golden-particle.js"></script>
+
+</body>
+</html>
