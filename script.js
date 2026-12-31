@@ -10,9 +10,9 @@ const backButton = document.getElementById("backButton");
 // MUSIC CONTROLLER
 // ===================================
 
-const homeMusic = new Audio("homepage.mp3");
-const countdownMusic = new Audio("countdown.mp3");
-const finaleMusic = new Audio("finale.mp3");
+const homeMusic = new Audio("assets/music/homepage.mp3");
+const countdownMusic = new Audio("assets/music/countdown.mp3");
+const finaleMusic = new Audio("assets/music/finale.mp3");
 
 const allMusic = [
     homeMusic,
@@ -39,13 +39,7 @@ function playMusic(selectedMusic) {
     selectedMusic.pause();
     selectedMusic.currentTime = 0;
 
-    const playback = selectedMusic.play();
-
-    if (playback !== undefined) {
-        playback.catch(error => {
-            console.log("Music playback was blocked:", error);
-        });
-    }
+    return selectedMusic.play();
 }
 
 
@@ -80,22 +74,33 @@ function showScreen(screen) {
 
 let homepageMusicStarted = false;
 
-window.addEventListener("pointerdown", function(event) {
+// Start music on the first tap or click
+window.addEventListener("click", function(event) {
 
     if (!homeScreen.classList.contains("active")) return;
 
-    // Start homepage music on first interaction
     if (!homepageMusicStarted) {
 
         homepageMusicStarted = true;
-        playMusic(homeMusic);
+
+        playMusic(homeMusic).then(() => {
+            console.log("Homepage music started!");
+        }).catch(error => {
+            console.error("Homepage music failed:", error);
+            homepageMusicStarted = false;
+        });
 
     }
 
-    // Don't launch fireworks when clicking buttons
+}, true);
+
+
+// Fireworks on homepage
+window.addEventListener("pointerdown", function(event) {
+
+    if (!homeScreen.classList.contains("active")) return;
     if (event.target.closest("button")) return;
 
-    // Launch fireworks anywhere else
     if (window.launchFirework) {
         window.launchFirework(event.clientX, event.clientY);
     }
