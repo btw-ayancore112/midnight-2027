@@ -10,9 +10,9 @@ const backButton = document.getElementById("backButton");
 // MUSIC CONTROLLER
 // ===================================
 
-const homeMusic = new Audio("assets/music/homepage.mp3");
-const countdownMusic = new Audio("assets/music/countdown.mp3");
-const finaleMusic = new Audio("assets/music/finale.mp3");
+const homeMusic = new Audio("homepage.mp3");
+const countdownMusic = new Audio("countdown.mp3");
+const finaleMusic = new Audio("finale.mp3");
 
 const allMusic = [
     homeMusic,
