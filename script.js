@@ -23,11 +23,11 @@ const allMusic = [
 allMusic.forEach(music => {
     music.loop = true;
     music.volume = 0.65;
+    music.preload = "auto";
 });
 
 function playMusic(selectedMusic) {
 
-    // Stop all other tracks
     allMusic.forEach(music => {
         if (music !== selectedMusic) {
             music.pause();
@@ -35,8 +35,6 @@ function playMusic(selectedMusic) {
         }
     });
 
-    // Restart selected track
-    selectedMusic.pause();
     selectedMusic.currentTime = 0;
 
     return selectedMusic.play();
@@ -78,31 +76,25 @@ window.addEventListener("pointerdown", function(event) {
 
     if (!homeScreen.classList.contains("active")) return;
 
-    // Start homepage music directly on the first tap
     if (!homepageMusicStarted) {
 
-        homeMusic.currentTime = 0;
-
-        homeMusic.play()
+        playMusic(homeMusic)
             .then(() => {
                 homepageMusicStarted = true;
-                console.log("Homepage music started!");
+                console.log("Homepage music playing");
             })
             .catch(error => {
-                homepageMusicStarted = false;
-                console.error("Homepage music error:", error);
+                console.error("Homepage music failed:", error);
             });
     }
 
-    // Launch fireworks
-    if (!event.target.closest("button")) {
+    if (event.target.closest("button")) return;
 
-        if (window.launchFirework) {
-            window.launchFirework(event.clientX, event.clientY);
-        }
+    if (window.launchFirework) {
+        window.launchFirework(event.clientX, event.clientY);
     }
 
-}, { capture: true });
+}, true);
 
 // ===================================
 // ENTER COUNTDOWN
