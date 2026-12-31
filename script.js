@@ -74,38 +74,35 @@ function showScreen(screen) {
 
 let homepageMusicStarted = false;
 
-// Start music on the first tap or click
-window.addEventListener("click", function(event) {
-
-    if (!homeScreen.classList.contains("active")) return;
-
-    if (!homepageMusicStarted) {
-
-        homepageMusicStarted = true;
-
-        playMusic(homeMusic).then(() => {
-            console.log("Homepage music started!");
-        }).catch(error => {
-            console.error("Homepage music failed:", error);
-            homepageMusicStarted = false;
-        });
-
-    }
-
-}, true);
-
-
-// Fireworks on homepage
 window.addEventListener("pointerdown", function(event) {
 
     if (!homeScreen.classList.contains("active")) return;
-    if (event.target.closest("button")) return;
 
-    if (window.launchFirework) {
-        window.launchFirework(event.clientX, event.clientY);
+    // Start homepage music directly on the first tap
+    if (!homepageMusicStarted) {
+
+        homeMusic.currentTime = 0;
+
+        homeMusic.play()
+            .then(() => {
+                homepageMusicStarted = true;
+                console.log("Homepage music started!");
+            })
+            .catch(error => {
+                homepageMusicStarted = false;
+                console.error("Homepage music error:", error);
+            });
     }
 
-}, true);
+    // Launch fireworks
+    if (!event.target.closest("button")) {
+
+        if (window.launchFirework) {
+            window.launchFirework(event.clientX, event.clientY);
+        }
+    }
+
+}, { capture: true });
 
 // ===================================
 // ENTER COUNTDOWN
